@@ -73,4 +73,5 @@ Nipype also has [plugins](http://nipy.org/nipype/users/plugins.html) for SGE, PB
 
 Here is volgenmodel-nipype's workflow graph (generating this graph is a one-liner with the workflow object). Click the image for the full size version. 
 
-{{< figure src="https://github.com/carlohamalainen/volgenmodel-nipype/raw/master/volgenmodel_graph.png" >}}
+{{< figure src="/volgenmodel-graph.png" link="/volgenmodel-graph.png" >}}
+
