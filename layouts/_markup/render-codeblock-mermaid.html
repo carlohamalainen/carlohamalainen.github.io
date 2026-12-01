@@ -1,0 +1,18 @@
+{{- /* Mermaid diagrams from ```mermaid fenced blocks. The script is emitted once per page,
+       after the first diagram, so pages without diagrams load nothing. Uses the single-file
+       UMD build so the SRI hash covers all of Mermaid (the ESM build lazy-loads chunks that
+       an integrity attribute on the entry point would not cover). */ -}}
+<pre class="mermaid">{{ .Inner | htmlEscape | safeHTML }}</pre>
+{{- if not (.Page.Store.Get "hasMermaid") -}}
+{{- .Page.Store.Set "hasMermaid" true }}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" integrity="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    var b = document.body.classList;
+    var dark = b.contains('colorscheme-dark') ||
+      (!b.contains('colorscheme-light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
+    document.addEventListener('DOMContentLoaded', function () { mermaid.run(); });
+  })();
+</script>
+{{- end -}}
