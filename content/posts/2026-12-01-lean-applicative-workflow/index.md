@@ -1,7 +1,7 @@
 ---
 date: 2026-12-01
 title: A toy workflow engine in Lean 4
-url: /2026/12/01/sungrow-lean-part4
+url: /2026/12/01/lean-applicative-workflow
 ---
 
 At the [November 2026 BFPG Hack Day](https://luma.com/k0s5yrox) my friend [Raphael](https://rtpg.co)
